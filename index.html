@@ -4,11 +4,610 @@
     <meta charset="UTF-8">
     <meta name="google-site-verification" content="xEoxHsoiUpRAVYucsS_zyqgvYJzXv9J659bZKoFq7dk" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HI</title>
+    <title>Django Khalti Integration</title>
+    <style>
+        :root {
+            --bg-base:       #080808;
+            --bg-surface:    #0f0f0f;
+            --bg-raised:     #171717;
+            --bg-hover:      #202020;
+            --border:        #252525;
+            --border-bright: #333333;
+            --text-primary:  #e2e2e2;
+            --text-secondary:#888888;
+            --text-muted:    #555555;
+            --white:         #ffffff;
+            --code-bg:       #121212;
+            --code-border:   #222222;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--text-primary);
+            background: var(--bg-base);
+            padding: 2.5rem 1rem;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--white);
+            border-bottom: 1px solid var(--border-bright);
+            padding-bottom: .6rem;
+            margin: 1.5rem 0 1rem;
+            letter-spacing: -.02em;
+        }
+        h2 {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #d8d8d8;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: .35rem;
+            margin: 2rem 0 .8rem;
+        }
+        h3 {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #c8c8c8;
+            margin: 1.4rem 0 .6rem;
+        }
+        h4 {
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 1rem 0 .5rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            font-size: .8em;
+        }
+
+        p { margin: .6rem 0; }
+
+        a { color: #cccccc; text-decoration: underline; text-decoration-color: var(--border-bright); }
+        a:hover { color: var(--white); text-decoration-color: #888; }
+
+        strong { color: #f0f0f0; }
+        em { color: var(--text-secondary); font-style: italic; }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: .82em;
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 4px;
+            padding: .18em .45em;
+            color: #b0b0b0;
+        }
+
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 8px;
+            padding: 1.1rem 1.3rem;
+            overflow-x: auto;
+            margin: .9rem 0;
+            position: relative;
+        }
+        pre::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-bright), transparent);
+            border-radius: 8px 8px 0 0;
+        }
+        pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: .875em;
+            white-space: pre;
+            color: #c8c8c8;
+        }
+
+        ul, ol { padding-left: 1.8em; margin: .6rem 0; }
+        li { margin: .35rem 0; }
+        li::marker { color: var(--text-muted); }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: .55rem .9rem;
+            text-align: left;
+        }
+        th {
+            background: var(--bg-raised);
+            font-weight: 600;
+            color: #aaaaaa;
+            font-size: .85em;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+        td { background: var(--bg-surface); }
+        tr:hover td { background: var(--bg-hover); }
+
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: .6rem 0;
+            border: 1px solid var(--border);
+            opacity: .88;
+            transition: opacity .2s;
+        }
+        img:hover { opacity: 1; }
+
+        .logo-wrap { text-align: center; margin: 1rem 0 1.8rem; }
+        .logo-wrap img { max-width: 200px; border: none; opacity: 1; }
+
+        .banner {
+            background: var(--bg-raised);
+            border: 1px solid var(--border-bright);
+            color: #aaaaaa;
+            font-family: "SFMono-Regular", Consolas, monospace;
+            text-align: center;
+            padding: .75rem 1rem;
+            border-radius: 8px;
+            letter-spacing: .2em;
+            font-size: .85em;
+            margin-bottom: 1.4rem;
+        }
+
+        .note {
+            background: var(--bg-raised);
+            border-left: 2px solid var(--border-bright);
+            padding: .75rem 1.1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+            font-size: .93em;
+            color: var(--text-secondary);
+        }
+        .note em { color: #999999; }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+        ::selection { background: #333333; color: #fff; }
+    </style>
 </head>
 <body>
-    <h1>django-khalti-integration</h1>
-    <a href="https://github.com/Shishir-Kc/django-khalti-integration" > 
-        
+<div class="container">
+
+    <h1>
+        <a href="https://github.com/Shishir-Kc/django-khalti-integration">django-khalti-integration</a>
+    </h1>
+
+    <div class="banner">PAYMENT INTEGRATION WITH KHALTI</div>
+
+    <div class="logo-wrap">
+        <img src="https://camo.githubusercontent.com/ad87cf3976e35e5da4fd4994d70ba38c7620edb5897e956a74d34d6c118ed3db/68747470733a2f2f6b68616c74696279696d652e6b68616c74692e636f6d2f77702d636f6e74656e742f75706c6f6164732f323032352f30372f4c6f676f2d666f722d426c6f672e706e67" alt="Khalti Logo" />
+    </div>
+
+    <h2>Acknowledgements</h2>
+    <ul>
+        <li><a href="https://docs.khalti.com/" target="_blank">For Official Khalti Guide Click ME !</a></li>
+    </ul>
+
+    <h2>Quick Start !</h2>
+    <p>Integrating Khalti with Django is pretty simple! It might have some learning curve for individual developers but trust the process!</p>
+
+    <hr>
+
+    <h2>Installation</h2>
+
+    <h3>Initializing virtual env (Linux/Mac):</h3>
+    <pre><code>python3 -m venv .venv</code></pre>
+    <p>Activating the env:</p>
+    <pre><code>source .venv/bin/activate</code></pre>
+
+    <h3>Initializing virtual env (Windows):</h3>
+    <pre><code>python -m venv .venv</code></pre>
+    <p>Activating the env:</p>
+    <pre><code>source .venv/Scripts/activate</code></pre>
+
+    <p>Install Django with pip:</p>
+    <pre><code>pip install django</code></pre>
+
+    <h3>Check your Django Version:</h3>
+    <pre><code>django-admin --version</code></pre>
+
+    <h3>After that create your project:</h3>
+    <pre><code>django-admin startproject {project_name} .</code></pre>
+
+    <p>Create your Django App:</p>
+    <pre><code>django-admin startapp {app_name}</code></pre>
+
+    <hr>
+
+    <h2>Configuring the Project</h2>
+
+    <h3>Adding installed apps in <code>INSTALLED_APPS</code></h3>
+    <p>Add your <code>{app_name}</code>, e.g. <code>'home'</code>:</p>
+    <pre><code>INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'home',
+]</code></pre>
+
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/adding_app.png?raw=true" alt="Adding installed Apps" />
+
+    <h3>Adding Routing</h3>
+    <p>In <code>{project_name}/urls.py</code>, add:</p>
+    <pre><code>from django.urls import path, include</code></pre>
+    <p>Add this in <code>urlpatterns</code>:</p>
+    <pre><code>path('', include('{app_name}.urls'))</code></pre>
+
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/routing_to_app.png?raw=true" alt="Routing" />
+
+    <p>For more detailed information visit the <a href="https://docs.djangoproject.com/en/5.2/" target="_blank">official Django Docs (v5.2)</a>.</p>
+
+    <hr>
+
+    <h2>Setting up the config for the app</h2>
+    <p>Add <code>urls.py</code> in <code>{app_name}</code> folder.</p>
+
+    <h3>Creating templates</h3>
+    <p>Create a <code>templates</code> folder in <code>{app_name}</code>. Your folder structure should look like:</p>
+    <pre><code>{app_name}/templates</code></pre>
+    <p>Add <code>home</code> and <code>payment</code> folders with their respective HTML files:</p>
+    <pre><code>{app_name}/templates/home/home.html
+{app_name}/templates/payment/payment.html</code></pre>
+    <ul>
+        <li><a href="https://github.com/Shishir-Kc/schoolpaymentsys/blob/main/home/templates/home/home.html" target="_blank">Code for home.html</a></li>
+        <li><a href="https://github.com/Shishir-Kc/schoolpaymentsys/blob/main/home/templates/payment/payment.html" target="_blank">Code for payment.html</a></li>
+    </ul>
+
+    <h3>Payment.html</h3>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/simple_payment_frontend.png?raw=true" alt="payment.html preview" />
+    <p><strong>Variable names:</strong></p>
+    <ul>
+        <li><code>name</code> — for sending data to the backend (<code>{app_name}/views.py</code>)</li>
+        <li><code>id</code> — for label</li>
+    </ul>
+
+    <hr>
+
+    <h2>Database — Storing User Payment Data</h2>
+    <p>We'll use a Custom User model via <code>AbstractUser</code> and UUID to generate unique IDs.</p>
+
+    <h3>Adding Custom User Auth Model</h3>
+    <p>In <code>{project_name}/settings.py</code>:</p>
+    <pre><code>AUTH_USER_MODEL = "home.Custom_user"</code></pre>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/custom_user_model.png?raw=true" alt="Custom user model" />
+
+    <h3>Importing necessary packages in <code>{app_name}/models.py</code>:</h3>
+    <pre><code>from django.db import models
+from django.contrib.auth.models import AbstractUser
+import uuid</code></pre>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/import_model_py.png?raw=true" alt="Import model.py" />
+
+    <h3>Custom User Model:</h3>
+    <pre><code>class Custom_user(AbstractUser):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    age = models.IntegerField(null=True, blank=True)
+    contact = models.IntegerField(null=True, blank=True)</code></pre>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/adding_custom_fields.png?raw=true" alt="Adding custom fields" />
+
+    <h3>Payment Model:</h3>
+    <pre><code>class Payment(models.Model):
+
+    # saving purchase details from our side !
+
+    class Status(models.TextChoices):
+        SUCESS = "SUCESS", "Sucess"
+        PENDING = "PENDNG", "Pending"
+        FAILURE = "FAILURE", "Failure"
+        INITIATED = "INITIATED", "Initiated"
+        REFUNDED = "REFUNDED", 'Refunded'
+
+    user = models.ForeignKey(Custom_user, on_delete=models.CASCADE)
+    purchase_id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    purchase_order_name = models.CharField(verbose_name='purchase_order_name')
+    purchse_status = models.CharField(choices=Status.choices, default=Status.INITIATED)
+    purchase_amount = models.FloatField(null=True)
+    initiated_at = models.DateTimeField(auto_now_add=True)
+
+    # saving purchase Details from Khalti Side !
+
+    pidx = models.CharField(verbose_name='pidx', editable=False)
+    khalti_status = models.CharField(verbose_name='Status From Khalti', editable=False)
+    khalti_transaction_id = models.CharField(verbose_name='Khalti Transaction ID', editable=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Transaction of user {self.user.username} => Status : {self.purchse_status}"</code></pre>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/models_payment.png?raw=true" alt="Payment model" />
+
+    <h3>Now make migrations:</h3>
+    <ul>
+        <li><code>python manage.py makemigrations</code></li>
+        <li><code>python manage.py migrate</code></li>
+    </ul>
+
+    <h3>Add it in <code>admin.py</code>:</h3>
+    <pre><code>from django.contrib import admin
+from .models import Custom_user, Payment
+
+admin.site.register(Custom_user)
+
+class PAYMENT_ADMIN(admin.ModelAdmin):
+    list_display = [
+        'user',
+        'purchase_id',
+        'purchse_status',
+        'purchase_amount',
+        'khalti_status',
+        'pidx',
+        'khalti_transaction_id',
+        'initiated_at',
+        'updated_at'
+    ]
+
+admin.site.register(Payment, PAYMENT_ADMIN)</code></pre>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/admin_page.png?raw=true" alt="Admin page" />
+
+    <hr>
+
+    <h2>Views and URL Routing</h2>
+    <p>In <code>{app_name}/views.py</code>, render the home page first, passing user ID as context:</p>
+    <pre><code>from django.http import HttpResponse
+from django.shortcuts import render
+
+def home(request):
+    context = {
+        'id': request.user.id
+    }
+    return render(request, 'home/home.html', context)</code></pre>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/basic_home_page_with_user_id.png?raw=true" alt="Basic home page" />
+
+    <h3>Adding routing to that view (<code>{app_name}/urls.py</code>):</h3>
+    <pre><code>from django.urls import path
+from . import views
+
+app_name = "home"
+urlpatterns = [
+    path('', views.home, name='home'),
+    path("payment/", views.payment_gate, name="payment_gate"),
+    path('payment/validation/', views.payment_validation, name="payment_validation"),
+]</code></pre>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/routing_to_views.png?raw=true" alt="URL routing" />
+
+    <div class="note">⚠️ Do not add routing for payment-related views yet — they haven't been implemented.</div>
+
+    <hr>
+
+    <h2>Integrating Khalti Payment</h2>
+
+    <h3>Creating a Khalti Dev/Test Account</h3>
+    <ul>
+        <li><a href="https://test-admin.khalti.com/#/join/merchant" target="_blank">Create Khalti Test Account</a></li>
+        <li><a href="https://docs.khalti.com/khalti-epayment/" target="_blank">Official Khalti Doc (Khalti-epayment)</a></li>
+    </ul>
+
+    <h3>Initiating a Payment Request</h3>
+    <p>Every payment request should first be initiated from the merchant as a server-side POST request. Upon success, a unique request identifier called <code>pidx</code> is provided.</p>
+    <pre><code>POST /epayment/initiate/</code></pre>
+
+    <table>
+        <thead>
+            <tr><th>URL</th><th>Method</th><th>Format</th><th>Authorization</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>/epayment/initiate/</code></td><td>POST</td><td><strong>Required.</strong> application/json</td><td><strong>Required</strong></td></tr>
+        </tbody>
+    </table>
+
+    <h3>JSON Payload Fields</h3>
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Required</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>return_url</code></td><td>Yes</td><td>Landing page after the transaction. Must contain a valid URL.</td></tr>
+            <tr><td><code>website_url</code></td><td>Yes</td><td>The URL of the website. Must contain a valid URL.</td></tr>
+            <tr><td><code>amount</code></td><td>Yes</td><td>Total payable amount excluding service charge. <strong>Amount must be in Paisa.</strong></td></tr>
+            <tr><td><code>purchase_order_id</code></td><td>Yes</td><td>Unique identifier for the transaction generated by merchant.</td></tr>
+            <tr><td><code>purchase_order_name</code></td><td>Yes</td><td>The name of the product.</td></tr>
+        </tbody>
+    </table>
+
+    <h4>Example request:</h4>
+    <pre><code>import requests
+import json
+
+url = "https://dev.khalti.com/api/v2/epayment/initiate/"
+
+payload = json.dumps({
+    "return_url": "http://example.com/",
+    "website_url": "https://example.com/",
+    "amount": "1000",
+    "purchase_order_id": "1231231231kjhgjkgh",
+    "purchase_order_name": "test101",
+    "customer_info": {
+        "name": "bla bla",
+        "email": "example@gmail.com",
+        "phone": "9800000000"
+    }
+})
+headers = {
+    'Authorization': 'key live_secret_key_68791341fdd94846a146f0457ff7b455',
+    'Content-Type': 'application/json',
+}
+
+response = requests.request("POST", url, headers=headers, data=payload)
+print(response.text)</code></pre>
+
+    <ul>
+        <li><code>return_url</code> — Redirects the user back to your website after payment</li>
+        <li><code>website_url</code> — Your current page URL</li>
+    </ul>
+
+    <hr>
+
+    <h2>Implementing Payment in Django</h2>
+
+    <h3>Getting your Secret Key</h3>
+    <ul>
+        <li><a href="https://test-admin.khalti.com/#/settings/keys" target="_blank">Get your Live Secret Key</a></li>
+    </ul>
+    <p>Once you have your key, create a <code>.env</code> file and add it there. <strong>Never share it publicly!</strong></p>
+
+    <h3>Using python-decouple to manage secrets</h3>
+    <pre><code>pip install python-decouple</code></pre>
+    <p>Import your secret keys in <code>settings.py</code>:</p>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/importing_decouple.png?raw=true" alt="Importing decouple" />
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/importing_keys_from_.env.png?raw=true" alt="Importing keys from .env" />
+
+    <p>Key variables used:</p>
+    <ul>
+        <li><code>KHALTI_BASE_URL</code> → <code>https://dev.khalti.com/api/v2</code></li>
+        <li><code>KHALTI_PAYMENT_VERIFICATION_URL</code> → <code>/epayment/lookup/</code></li>
+        <li><code>KHALTI_URL</code> → <code>https://dev.khalti.com/api/v2/epayment/initiate/</code></li>
+    </ul>
+
+    <h3>Payment Gateway View</h3>
+    <p><strong>Things to consider:</strong></p>
+    <ul>
+        <li>Khalti accepts amount in <strong>Paisa</strong>, not Rupees!</li>
+        <li>Khalti takes <code>order_id</code> as a string</li>
+    </ul>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/integrating_Khalti.png?raw=true" alt="Khalti integration logic" />
+    <pre><code>def payment_gate(request):
+
+    Debug = False
+
+    if request.method == 'POST':
+        amount = request.POST.get('payment_amount')
+        purchse_name = request.POST.get('purchase_name')
+
+        url = settings.KHALTI_URL
+        AMOUNT = int(amount) * 100
+
+        payment_obj = Payment.objects.create(
+            user=request.user,
+            purchase_order_name=purchse_name,
+            purchase_amount=amount
+        )
+
+        payload = json.dumps({
+            "return_url": request.build_absolute_uri(reverse("home:payment_validation")),
+            "website_url": request.build_absolute_uri('/'),
+            "amount": AMOUNT,
+            "purchase_order_id": str(payment_obj.purchase_id),
+            "purchase_order_name": payment_obj.purchase_order_name,
+            "customer_info": {
+                "name": payment_obj.user.username,
+                "email": payment_obj.user.email,
+                "phone": payment_obj.user.contact
+            }
+        })
+        headers = {
+            'Authorization': f'key {settings.SECRET_KEY}',
+            'Content-Type': 'application/json',
+        }
+
+        response = requests.request("POST", url, headers=headers, data=payload)
+
+        if Debug:
+            return JsonResponse(response.json(), safe=False)
+        else:
+            return redirect(response.json()['payment_url'])
+    else:
+        return render(request, 'payment/payment.html')</code></pre>
+
+    <h3>Payment Verification</h3>
+    <pre><code>POST /epayment/lookup/</code></pre>
+    <table>
+        <thead>
+            <tr><th>URL</th><th>Method</th><th>Format</th><th>Authorization</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code>/epayment/lookup/</code></td><td>POST</td><td><strong>Required.</strong> application/json</td><td><strong>Required</strong></td></tr>
+        </tbody>
+    </table>
+
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/khalti_payment_validation.png?raw=true" alt="Payment validation" />
+
+    <h4>What does this code do?</h4>
+    <ul>
+        <li>Gets the data from Khalti's callback</li>
+        <li>Sends a <code>POST</code> request to <code>https://dev.khalti.com/api/v2/epayment/lookup/</code> with the <code>pidx</code></li>
+        <li>Receives response containing: <code>{pidx, total_amount, status, transaction_id, fee, refund}</code></li>
+        <li>Checks if the payment status is <code>Completed</code> and updates our database accordingly</li>
+    </ul>
+
+    <div class="note">
+        📌 Per the official Khalti docs: <em>If any negative consequences occur due to incomplete API integration or providing service without checking lookup status, Khalti won't be accountable for any such losses.</em> Always verify payment status before providing service!
+    </div>
+
+    <h4>Success screen:</h4>
+    <img src="https://github.com/Shishir-Kc/schoolpaymentsys/raw/main/ASSETS/sucess.png?raw=true" alt="Success screen" />
+
+    <hr>
+
+    <h2>Generic Errors</h2>
+
+    <h4>Incorrect Authorization key:</h4>
+    <pre><code>{
+   "detail": "Invalid token.",
+   "status_code": 401
+}</code></pre>
+
+    <h4>Incorrect <code>pidx</code>:</h4>
+    <pre><code>{
+   "detail": "Not found.",
+   "error_key": "validation_error"
+}</code></pre>
+
+    <h4>Missing <code>key</code> prefix in Authorization header:</h4>
+    <pre><code>{
+    "detail": "Authentication credentials were not provided.",
+    "status_code": 401
+}</code></pre>
+
+    <hr>
+
+    <h2>Navigation URLs</h2>
+    <ul>
+        <li><code>/payment/</code> → Go to the payment page</li>
+        <li><code>/admin/</code> → Visit the admin page</li>
+    </ul>
+
+    <div class="note">💡 Navigation buttons between home and payment are not included — manually add the URL in your browser.</div>
+
+    <hr>
+
+    <h2>Example Project</h2>
+    <ul>
+        <li><a href="https://github.com/Shishir-Kc/schoolpaymentsys/" target="_blank">Basic Payment Project Example</a></li>
+    </ul>
+
+</div>
 </body>
 </html>
